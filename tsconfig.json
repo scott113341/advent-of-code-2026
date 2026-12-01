@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+
+    "target": "esnext",
+    "module": "nodenext",
+    "types": ["node"],
+
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
