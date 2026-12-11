@@ -13,11 +13,9 @@ test("parseInput", () => {
 });
 
 test("part1", () => {
-  const result = part1(TEST_1);
-  assert.strictEqual(result, 1);
+  assert.strictEqual(part1(TEST_1), 1);
 });
 
 test("part2", () => {
-  const result = part2(TEST_1);
-  assert.strictEqual(result, 2);
+  assert.strictEqual(part2(TEST_1), 2);
 });
