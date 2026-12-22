@@ -13,7 +13,6 @@ const TEST_6 = loadInput(3, 6);
 
 test("parseInput", () => {
   const parsed = parseInput(TEST_1);
-  console.log(parsed);
   assert.deepEqual(parsed.getValue({ x: 0, y: 0 }), { x: 0, y: 0 });
   assert.deepEqual(parsed.getValue({ x: 1, y: 0 }), undefined);
 });
