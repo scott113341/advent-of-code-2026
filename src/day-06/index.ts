@@ -1,5 +1,5 @@
 import { loadInput } from "../common/input.ts";
-import { Grid } from "../common/grid.ts";
+import { Grid, type Point } from "../common/grid.ts";
 import { Range } from "../common/range.ts";
 
 const INPUT = loadInput(6);
@@ -23,8 +23,68 @@ export function part1(input = INPUT) {
  * Rotate and flip and move to align the light grid. What are the coordinates of
  * the light with ID 2026?
  */
-export function part2(input = INPUT) {
-  return 2;
+const ALIGNMENT: Map<string, Point> = new Map([
+  ["1", { x: 47, y: 30 }],
+  ["2", { x: 29, y: 59 }],
+  ["3", { x: 56, y: 35 }],
+]);
+
+export function part2(
+  input = INPUT,
+  alignment = ALIGNMENT,
+  returnLightId = "2026",
+) {
+  const nodes = parseInput(input);
+  const originalGrid = buildGrid(nodes);
+
+  for (const swapXY of [false, true]) {
+    for (const signX of [1, -1]) {
+      for (const signY of [1, -1]) {
+        const transformedGrid = new Grid<Node>();
+        const grid = new Grid<Node>();
+
+        // Create the transformed grid (flip/rotate)
+        const transformPoint = ({ x, y }: Point): Point => {
+          const [a, b] = swapXY ? [y, x] : [x, y];
+          return { x: a * signX, y: b * signY };
+        };
+        for (const { point, value: node } of originalGrid.grid.values()) {
+          transformedGrid.set(transformPoint(point), node);
+        }
+
+        // Compute the X/Y translation offset using light 1 as the anchor
+        const light1 = transformedGrid.grid
+          .values()
+          .find((e) => e.value.id === "1")!;
+        const light1Alignment = alignment.get("1")!;
+        const offsetX = light1Alignment.x - light1.point.x;
+        const offsetY = light1Alignment.y - light1.point.y;
+
+        // Create the translated grid (flip/rotate)
+        const translatePoint = ({ x, y }: Point): Point => {
+          return { x: x + offsetX, y: y + offsetY };
+        };
+        for (const { point, value: node } of transformedGrid.grid.values()) {
+          grid.set(translatePoint(point), node);
+        }
+
+        // Check whether the alignment lights are correct
+        const aligned = alignment
+          .entries()
+          .every(([lightId, point]) => grid.get(point)?.value.id === lightId);
+
+        if (aligned) {
+          const light2026 = grid.grid
+            .values()
+            .find((e) => e.value.id === returnLightId)!;
+
+          return Grid.pointKey(light2026.point);
+        }
+      }
+    }
+  }
+
+  throw new Error("Answer not found");
 }
 
 function buildGrid(nodes: Nodes): Grid<Node> {

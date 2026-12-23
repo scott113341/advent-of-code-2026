@@ -3,6 +3,7 @@ import assert from "node:assert";
 
 import { loadInput } from "../common/input.ts";
 import { parseInput, part1, part2 } from "./index.ts";
+import type { Point } from "../common/grid.ts";
 
 const TEST_1 = loadInput(6, 1);
 
@@ -20,5 +21,10 @@ test("part1", () => {
 });
 
 test("part2", () => {
-  assert.strictEqual(part2(TEST_1), 2);
+  const alignment = new Map([
+    ["1", { x: 11, y: 20 }],
+    ["2", { x: 10, y: 22 }],
+    ["3", { x: 12, y: 20 }],
+  ]);
+  assert.strictEqual(part2(TEST_1, alignment, "7"), "12,22");
 });
